@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Vertex Market",
-  description: "A dark digital marketplace for premium resources.",
+  title: { default: "Vertex Market", template: "%s | Vertex Market" },
+  description: "A premium marketplace for gaming resources, services and creators.",
 };
 
 export default function RootLayout({
@@ -11,7 +13,11 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
